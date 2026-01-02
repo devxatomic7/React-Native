@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router"
 import { useColorScheme } from "react-native"
 import { Colors } from "../../constants/Colors"
-import {Ionicons} from 'expo/vector-icons'
+import {Ionicons} from '@expo/vector-icons'
 
 const DashboardLayout = () => {
   const colorScheme = useColorScheme()
@@ -10,7 +10,7 @@ const DashboardLayout = () => {
   return (
     <Tabs 
       screenOptions={{ 
-        headerShown: false,
+        headerShown: true,
         tabBarStyle:{
           backgroundColor: theme.navBackground,
           paddingTop: 10,
@@ -22,7 +22,7 @@ const DashboardLayout = () => {
        >
       <Tabs.Screen 
         name="profile"
-        options={{ title: "Profile", tabBarIcons: ({ focused }) =>(
+        options={{ title: "Profile", tabBarIcon: ({ focused }) =>(
           <Ionicons
             size={24}
             name={focused ? 'person' : 'person-outline'}
